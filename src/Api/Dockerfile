@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:8.0.422 AS build
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 
 COPY ["src/Api/HealthCore.Api.csproj", "Api/"]
@@ -8,7 +8,7 @@ COPY src/Api/ Api/
 WORKDIR /src/Api
 RUN dotnet publish "HealthCore.Api.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:8.0.28 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
 WORKDIR /app
 
 RUN mkdir -p /app/database /app/log &&     adduser --disabled-password --gecos '' appuser &&     chown -R appuser:appuser /app
