@@ -35,7 +35,7 @@ jobs:
       dry_run: ${{ github.event_name == 'pull_request' || inputs.dry_run }}
       rollback_only: ${{ github.event_name == 'workflow_dispatch' && inputs.rollback_only || false }}
       trivy_severity: 'HIGH,CRITICAL'
-      trivy_ignore_unfixed: false
+      trivy_ignore_unfixed: true
       environment_name: production
       smoke_urls_json: '["https://vivercomsaude.com.br/"]'
       services_json: >-

@@ -15,7 +15,7 @@ RUN mkdir -p /app/database /app/log &&     adduser --disabled-password --gecos '
 
 COPY --from=build /app/publish .
 
-RUN apt-get update &&     apt-get install -y --no-install-recommends curl &&     apt-get clean &&     rm -rf /var/lib/apt/lists/*
+RUN apt-get update &&     apt-get upgrade -y &&     apt-get install -y --no-install-recommends curl &&     apt-get clean &&     rm -rf /var/lib/apt/lists/*
 
 USER appuser
 ENV ASPNETCORE_URLS=http://+:5000
