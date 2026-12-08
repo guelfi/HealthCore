@@ -16,7 +16,7 @@ ENV NODE_OPTIONS="--max-old-space-size=2048"
 RUN npm run build -- --mode production
 
 FROM nginx:alpine AS final
-RUN apk add --no-cache curl
+RUN apk upgrade --no-cache && apk add --no-cache curl
 COPY src/Web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 
