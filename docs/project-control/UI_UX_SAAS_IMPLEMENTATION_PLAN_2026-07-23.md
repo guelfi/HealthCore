@@ -238,10 +238,10 @@ Tarefas:
 - Validar localmente com usuario administrador.
 - Validar localmente com medico. Parcialmente concluido em 2026-07-23: login `dr.bruno`, endpoint de metricas e dashboard medico desktop validados; `totalEspecialidades=6`.
 - Validar rotas locais:
-  - `http://192.168.15.157/healthcore/`
-  - `http://192.168.15.157/healthcore/login`
-  - `http://192.168.15.157/healthcore/dashboard`
-  - `http://192.168.15.157/healthcore/swagger`
+  - `http://<LAN_HOST>/healthcore/`
+  - `http://<LAN_HOST>/healthcore/login`
+  - `http://<LAN_HOST>/healthcore/dashboard`
+  - `http://<LAN_HOST>/healthcore/swagger`
 - Validar desktop e mobile por screenshots/inspecao visual.
 - Corrigir regressões encontradas.
 
@@ -288,10 +288,10 @@ Tarefas:
 - Executar GitHub Actions para deploy OCI.
 - Acompanhar workflow.
 - Validar producao:
-  - `http://129.153.86.168/healthcore/`
-  - `http://129.153.86.168/healthcore/login`
-  - `http://129.153.86.168/healthcore/dashboard`
-  - `http://129.153.86.168/healthcore/swagger`
+  - `http://<OCI_HOST>/healthcore/`
+  - `http://<OCI_HOST>/healthcore/login`
+  - `http://<OCI_HOST>/healthcore/dashboard`
+  - `http://<OCI_HOST>/healthcore/swagger`
 - Validar login admin e medico em OCI.
 - Validar que Batuara.net e demais rotas existentes continuam respondendo.
 - Executar rollback se houver falha critica.
@@ -388,7 +388,7 @@ Condicoes historicas exigidas antes do deploy (todas satisfeitas):
 - Fases 0 a 9 aprovadas pelo usuario.
 - Validacao de interface desktop/mobile aprovada pelo usuario.
 - RBAC admin/dr.bruno/dr.ana validado por API local.
-- Swagger local validado apos rebuild/recreate da API: `http://192.168.15.157/healthcore/swagger/index.html` e `http://192.168.15.157/healthcore/swagger/v1/swagger.json` responderam HTTP 200.
+- Swagger local validado apos rebuild/recreate da API: `http://<LAN_HOST>/healthcore/swagger/index.html` e `http://<LAN_HOST>/healthcore/swagger/v1/swagger.json` responderam HTTP 200.
 
 ## Atualizacao de Swagger Local - 2026-07-23
 
@@ -399,7 +399,7 @@ Condicoes historicas exigidas antes do deploy (todas satisfeitas):
 
 ## Atualizacao de Validacao Manual do Swagger - 2026-07-23
 
-- Usuario confirmou carregamento manual no navegador interno de http://192.168.15.157/healthcore/swagger/index.html.
+- Usuario confirmou carregamento manual no navegador interno de http://<LAN_HOST>/healthcore/swagger/index.html.
 - Caminho publico padronizado para local e OCI: /healthcore/swagger/index.html, alterando apenas o host/IP.
 - Ambiente local permanece aprovado; proximo bloco de trabalho e preparar commit/push e deploy OCI quando autorizado.
 

@@ -24,7 +24,7 @@ Vá para **Settings > Secrets and variables > Actions** no seu repositório GitH
 ```bash
 # SSH Connection
 OCI_SSH_PRIVATE_KEY=<conteudo-do-secret-no-GitHub>
-OCI_HOST=129.153.86.168
+OCI_HOST=<OCI_HOST>
 ```
 
 ### Como obter os valores:

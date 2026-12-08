@@ -11,10 +11,6 @@ on:
         description: Type YES to back up and reconcile the known dirty HealthCore tree on OCI
         required: true
         default: 'NO'
-  workflow_run:
-    workflows: ["HealthCore CI"]
-    branches: [main]
-    types: [completed]
 
 permissions:
   contents: read
@@ -57,13 +53,13 @@ jobs:
       HEALTHCORE_PUBLIC_URL: ${{ vars.HEALTHCORE_PUBLIC_URL || 'https://vivercomsaude.com.br/' }}
       OCI_HOST: ${{ secrets.OCI_HOST }}
       OCI_USER: ${{ secrets.OCI_USER || 'ubuntu' }}
-      RELEASE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+      RELEASE_SHA: ${{ github.sha }}
       RECONCILE_REMOTE_DIRTY: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_reconcile_dirty == 'YES' && 'true' || 'false' }}
     steps:
       - name: Checkout approved release
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
 
       - name: Setup SSH agent
         uses: webfactory/ssh-agent@v0.10.0

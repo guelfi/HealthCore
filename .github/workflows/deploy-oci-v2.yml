@@ -1,0 +1,68 @@
+name: Deploy OCI v2 (GHCR + ARM64 + Trivy)
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      confirmation_value:
+        description: 'Type YES to confirm the OCI deploy (ignored in dry_run)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'ARM64 build + Trivy only; nothing is published or deployed'
+        type: boolean
+        required: false
+        default: true
+      rollback_only:
+        description: 'Rollback to the previous digest on OCI'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    uses: guelfi/oci-workflows/.github/workflows/deploy-compose.yml@b333bb1c677322dfd4e28f28015090d03c873794 # v1
+    with:
+      project_name: healthcore
+      platform: linux/arm64
+      require_confirmation: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == false && inputs.rollback_only == false }}
+      confirmation_value: ${{ inputs.confirmation_value || '' }}
+      dry_run: ${{ github.event_name == 'pull_request' || inputs.dry_run }}
+      rollback_only: ${{ github.event_name == 'workflow_dispatch' && inputs.rollback_only || false }}
+      trivy_severity: 'HIGH,CRITICAL'
+      trivy_ignore_unfixed: false
+      environment_name: production
+      smoke_urls_json: '["https://batuara.org.br/healthcore/"]'
+      services_json: >-
+        [
+          {
+            "env_var": "IMAGE_API",
+            "image": "ghcr.io/guelfi/healthcore-api",
+            "context": ".",
+            "dockerfile": "src/Api/Dockerfile",
+            "target": "",
+            "build_args": []
+          },
+          {
+            "env_var": "IMAGE_FRONTEND",
+            "image": "ghcr.io/guelfi/healthcore-frontend",
+            "context": ".",
+            "dockerfile": "src/Web/Dockerfile",
+            "target": "",
+            "build_args": [
+              "VITE_API_URL=",
+              "VITE_API_BASE_URL=",
+              "VITE_BASE_PATH=/healthcore/"
+            ]
+          }
+        ]
+    secrets:
+      SSH_HOST: ${{ secrets.OCI_HOST }}
+      SSH_USER: ${{ secrets.OCI_USER }}
+      SSH_PRIVATE_KEY: ${{ secrets.OCI_SSH_PRIVATE_KEY }}
+      SSH_HOST_KEY: ${{ secrets.SSH_HOST_KEY }}

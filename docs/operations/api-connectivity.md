@@ -46,7 +46,7 @@ O proxy já estava corretamente configurado:
 ```typescript
 proxy: {
   '/api': {
-    target: 'http://129.153.86.168:5000',  // API da OCI
+    target: 'http://<OCI_HOST>:5000',  // API da OCI
     changeOrigin: true,
     secure: false,
     rewrite: (path) => path.replace(/^\/api/, ''),
@@ -58,7 +58,7 @@ proxy: {
 
 ### 🧪 **Testes de Conectividade Realizados**
 
-1. **API Direta na OCI**: ✅ `curl http://129.153.86.168:5000/health`
+1. **API Direta na OCI**: ✅ `curl http://<OCI_HOST>:5000/health`
 2. **Proxy do Vite**: ✅ `curl http://localhost:5005/api/health`
 3. **Autenticação**: ✅ `curl -X POST http://localhost:5005/api/auth/login`
 4. **Endpoints Protegidos**: ✅ `curl http://localhost:5005/api/pacientes` (401 esperado)
@@ -79,8 +79,8 @@ proxy: {
 
 ### 📍 **Fluxo de Requisições**
 1. **Frontend** (React em `localhost:5005`)
-2. **Proxy Vite** (`/api/*` → `http://129.153.86.168:5000/*`)
-3. **API na OCI** (`http://129.153.86.168:5000`)
+2. **Proxy Vite** (`/api/*` → `http://<OCI_HOST>:5000/*`)
+3. **API na OCI** (`http://<OCI_HOST>:5000`)
 
 ### 🔧 **Configuração Automática**
 - **Localhost**: Usa proxy `/api` (evita CORS)
@@ -147,7 +147,7 @@ Execute estes comandos para confirmar que tudo está funcionando:
 
 ```bash
 # 1. Testar API diretamente
-curl -I http://129.153.86.168:5000/health
+curl -I http://<OCI_HOST>:5000/health
 
 # 2. Testar proxy do Vite
 curl -I http://localhost:5005/api/health

@@ -24,7 +24,7 @@
 - OCI recovery validation run `29935334880` passed SQLite integrity and isolated restore validation.
 - OCI rollback run `29936316021` succeeded, restoring production from `b3c6437...` to known-good `d914f1d...`; temporary recovery files were removed.
 - Batuara public availability, Nginx syntax, and Batuara API/public-site/database container health passed before and after HealthCore operations. No Batuara configuration or files were changed.
-- **Gate B SSH complete (2026-07-29):** OCI key rotated to `oci-key-2026-07-29`; old authorized keys revoked on `129.153.86.168`; HealthCore secret `OCI_SSH_PRIVATE_KEY` updated 2026-07-29T21:24Z; post-rotation deploys succeeded.
+- **Gate B SSH complete (2026-07-29):** OCI key rotated to `oci-key-2026-07-29`; old authorized keys revoked on `<OCI_HOST>`; HealthCore secret `OCI_SSH_PRIVATE_KEY` updated 2026-07-29T21:24Z; post-rotation deploys succeeded.
 
 ## Remaining Gates
 

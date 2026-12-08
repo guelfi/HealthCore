@@ -362,7 +362,7 @@ ObservaÃ§Ãµes para planejamento:
 
 - Interface desktop/mobile aprovada pelo usuario para a rodada local.
 - RBAC aprovado por API local com dmin, dr.bruno e dr.ana; medicos visualizam somente seus proprios pacientes e exames.
-- Swagger local aprovado no navegador interno em http://192.168.15.157/healthcore/swagger/index.html.
+- Swagger local aprovado no navegador interno em http://<LAN_HOST>/healthcore/swagger/index.html.
 - O caminho publico esperado deve ser o mesmo no local e na OCI: /healthcore/swagger/index.html, alterando apenas host/IP.
 - Logout deve direcionar para a landing page publica.
 - Indicadores de rolagem/deslize devem manter contraste suficiente e orientar a direcao de rolagem no mobile e na landing page.

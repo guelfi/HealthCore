@@ -17,7 +17,7 @@ Este documento descreve como fazer o deploy da aplicação HealthCore na Oracle 
 Configure os seguintes secrets no seu repositório GitHub (Settings > Secrets and variables > Actions):
 
 ```
-OCI_HOST=129.153.86.168
+OCI_HOST=<OCI_HOST>
 OCI_SSH_PRIVATE_KEY=<conteúdo da chave SSH privada>
 OCI_USERNAME=<username do container registry>
 OCI_PASSWORD=<password do container registry>
@@ -58,7 +58,7 @@ A aplicação é composta por dois containers principais que coexistem com o Bat
 
 ```bash
 # Conectar ao servidor OCI
-ssh -i ~/.ssh/oci-key ubuntu@129.153.86.168
+ssh -i ~/.ssh/oci-key ubuntu@<OCI_HOST>
 
 # Verificar se Docker está instalado
 docker --version
@@ -75,11 +75,11 @@ sudo usermod -aG docker ubuntu
 
 ```bash
 # Copiar arquivo de configuração do repositório
-scp -i ~/.ssh/oci-key nginx/healthcore.conf ubuntu@129.153.86.168:~/
+scp -i ~/.ssh/oci-key nginx/healthcore.conf ubuntu@<OCI_HOST>:~/
 
 # Executar script de configuração
-scp -i ~/.ssh/oci-key scripts/setup-nginx-oci.sh ubuntu@129.153.86.168:~/
-ssh -i ~/.ssh/oci-key ubuntu@129.153.86.168 'sudo bash ~/setup-nginx-oci.sh'
+scp -i ~/.ssh/oci-key scripts/setup-nginx-oci.sh ubuntu@<OCI_HOST>:~/
+ssh -i ~/.ssh/oci-key ubuntu@<OCI_HOST> 'sudo bash ~/setup-nginx-oci.sh'
 ```
 
 ### 3. Configuração de Portas na OCI
@@ -121,10 +121,10 @@ O GitHub Actions irá:
 Após o deploy bem-sucedido, a aplicação estará disponível em:
 
 ### Acesso Direto (via IP)
-- **HealthCore Frontend**: http://129.153.86.168:5005
-- **HealthCore API**: http://129.153.86.168:5000
-- **Health Check**: http://129.153.86.168:5000/health
-- **Batuara.net**: http://129.153.86.168:3000 (continua funcionando)
+- **HealthCore Frontend**: http://<OCI_HOST>:5005
+- **HealthCore API**: http://<OCI_HOST>:5000
+- **Health Check**: http://<OCI_HOST>:5000/health
+- **Batuara.net**: http://<OCI_HOST>:3000 (continua funcionando)
 
 ### Acesso via Nginx (após configurar DNS)
 - **HealthCore**: https://healthcore.batuara.net
@@ -158,7 +158,7 @@ O deploy é executado automaticamente quando:
 ### 4. Monitoramento
 - Acompanhe o progresso em Actions no GitHub
 - Verifique logs dos containers: `docker-compose logs -f`
-- Health check: `curl http://129.153.86.168:5000/health`
+- Health check: `curl http://<OCI_HOST>:5000/health`
 
 ## Troubleshooting
 
@@ -180,7 +180,7 @@ docker-compose up -d
 #### 2. Erro de conexão com API
 ```bash
 # Verificar se API está rodando
-curl http://129.153.86.168:5000/health
+curl http://<OCI_HOST>:5000/health
 
 # Verificar portas
 netstat -tlnp | grep 5000
