@@ -1,0 +1,76 @@
+name: Deploy OCI v2 (GHCR + ARM64 + Trivy)
+
+on:
+  workflow_run:
+    workflows: ["HealthCore CI"]
+    types: [completed]
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      confirmation_value:
+        description: 'Type YES to confirm the OCI deploy (ignored in dry_run)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'ARM64 build + Trivy only; nothing is published or deployed'
+        type: boolean
+        required: false
+        default: true
+      rollback_only:
+        description: 'Rollback to the previous digest on OCI'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    uses: guelfi/oci-workflows/.github/workflows/deploy-compose.yml@b333bb1c677322dfd4e28f28015090d03c873794 # v1
+    with:
+      project_name: healthcore
+      platform: linux/arm64
+      require_confirmation: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == false && inputs.rollback_only == false }}
+      confirmation_value: ${{ inputs.confirmation_value || '' }}
+      dry_run: ${{ github.event_name == 'pull_request' || (inputs.dry_run || false) }}
+      rollback_only: ${{ github.event_name == 'workflow_dispatch' && inputs.rollback_only || false }}
+      trivy_severity: 'HIGH,CRITICAL'
+      trivy_ignore_unfixed: true
+      environment_name: production
+      smoke_urls_json: '["https://vivercomsaude.com.br/"]'
+      services_json: >-
+        [
+          {
+            "env_var": "IMAGE_API",
+            "image": "ghcr.io/guelfi/healthcore-api",
+            "context": ".",
+            "dockerfile": "src/Api/Dockerfile",
+            "target": "",
+            "build_args": []
+          },
+          {
+            "env_var": "IMAGE_FRONTEND",
+            "image": "ghcr.io/guelfi/healthcore-frontend",
+            "context": ".",
+            "dockerfile": "src/Web/Dockerfile",
+            "target": "",
+            "build_args": [
+              "VITE_API_URL=/api/v1",
+              "VITE_API_BASE_URL=/api/v1",
+              "VITE_BASE_PATH=/"
+            ]
+          }
+        ]
+    secrets:
+      SSH_HOST: ${{ secrets.OCI_HOST }}
+      SSH_USER: ${{ secrets.OCI_USER }}
+      SSH_PRIVATE_KEY: ${{ secrets.OCI_SSH_PRIVATE_KEY }}
+      SSH_HOST_KEY: ${{ secrets.SSH_HOST_KEY }}

@@ -73,7 +73,7 @@ Crie um arquivo `.env.local` para sobrescrever as configurações:
 VITE_ENABLE_DEBUGGER=true
 
 # Para testes locais com API da OCI
-VITE_API_BASE_URL=http://129.153.86.168:5000
+VITE_API_BASE_URL=http://<OCI_HOST>:5000
 ```
 
 ### Debug Programático
