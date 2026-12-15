@@ -1,0 +1,36 @@
+# Excecoes Trivy — weekly CVE scan + gate de deploy.
+# CVEs sem correcao publicada no Debian 12 (status fix_deferred/affected/will_not_fix
+# no scan 49456286539 de 2026-12-15). Concentrados na familia curl/libcurl4 —
+# instalada explicitamente para o HEALTHCHECK — e em pacotes de SO do runtime
+# image (krb5, ldap, ncurses, perl, zlib, systemd). O app nao expoe esses
+# binarios/libs remotamente. Revisar a cada bump de base ou em 2026-01-14.
+# curl / libcurl4:
+CVE-2026-12064
+CVE-2026-112315
+CVE-2026-112316
+CVE-2026-112317
+CVE-2026-112318
+CVE-2026-112319
+CVE-2026-112320
+CVE-2026-112321
+CVE-2026-112322
+CVE-2026-112323
+CVE-2026-118380
+CVE-2026-119079
+CVE-2026-6276
+CVE-2026-71199
+CVE-2026-71200
+CVE-2026-8286
+CVE-2026-8458
+CVE-2026-8927
+# krb5 (deps do libcurl4):
+CVE-2026-107364
+# openldap:
+CVE-2023-2953
+# demais pacotes de SO:
+CVE-2023-45853
+CVE-2025-69720
+CVE-2026-16742
+CVE-2026-41992
+CVE-2026-54369
+CVE-2026-9538
