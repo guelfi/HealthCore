@@ -42,3 +42,4 @@ CVE-2026-9538
 # Revisao: 2026-01-14.
 CVE-2026-38754    # DoS heap overflow (fix: r33)
 CVE-2026-124747   # heap overflow no wget FTP resume (fix: r35)
+CVE-2026-150246   # login/shadow-utils LPE via AccountsService — fix deb12u1 ainda nao instalavel via apt em arm64 (17/12/2026)
