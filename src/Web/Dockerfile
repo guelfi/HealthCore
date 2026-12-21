@@ -16,7 +16,10 @@ ENV NODE_OPTIONS="--max-old-space-size=2048"
 RUN npm run build -- --mode production
 
 FROM nginx:alpine AS final
-RUN apk upgrade --no-cache && apk add --no-cache curl
+# Mude APK_REFRESH para forçar novo apk upgrade quando o cache de build segurar pacotes vulneráveis
+ARG APK_REFRESH=2026-12-21
+RUN echo "apk refresh: ${APK_REFRESH}" \
+    && apk upgrade --no-cache && apk add --no-cache curl
 COPY src/Web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 
