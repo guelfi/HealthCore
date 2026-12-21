@@ -43,3 +43,10 @@ CVE-2026-9538
 CVE-2026-38754    # DoS heap overflow (fix: r33)
 CVE-2026-124747   # heap overflow no wget FTP resume (fix: r35)
 CVE-2026-150246   # login/shadow-utils LPE via AccountsService — fix deb12u1 ainda nao instalavel via apt em arm64 (17/12/2026)
+
+# CVEs novos do scan semanal 50850784368 (21/12/2026), imagem api, Debian 12.
+# Sem versao corrigida publicada: dpkg fix_deferred e krb5 affected.
+# Pacotes do SO da imagem de runtime; o app nao invoca dpkg nem o KDC.
+# Revisar a cada bump de base ou em 2026-01-14.
+CVE-2026-91094    # dpkg 1.21.23, symlink traversal no quilt
+CVE-2026-137717   # krb5, DoS por esgotamento de pilha no KDC
