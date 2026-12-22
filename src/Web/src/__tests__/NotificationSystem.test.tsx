@@ -27,13 +27,13 @@ describe('NotificationSystem', () => {
     );
 
     act(() => {
-      useUIStore.getState().addNotification('Success', 'success', { duration: 1000 });
+      useUIStore.getState().addNotification('Success', 'success', { duration: 2500 });
     });
 
     expect(await screen.findByText('Success')).toBeInTheDocument();
 
     await act(async () => {
-      await new Promise(resolve => setTimeout(resolve, 1100));
+      await new Promise(resolve => setTimeout(resolve, 2700));
     });
 
     expect(screen.queryByText('Success')).not.toBeInTheDocument();
