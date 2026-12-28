@@ -46,3 +46,14 @@ CVE-2026-150246   # login/shadow-utils LPE via AccountsService — fix deb12u1 a
 # Revisar a cada bump de base ou em 2026-01-14.
 CVE-2026-91094    # dpkg 1.21.23, symlink traversal no quilt
 CVE-2026-137717   # krb5, DoS por esgotamento de pilha no KDC
+
+# CVEs novos do scan semanal 52350665804 (28/12/2026), imagem api, Debian 12.
+# glibc 2.36-9+deb12u15 e krb5 1.20.1-2+deb12u5, HIGH, sem versao corrigida
+# publicada no bookworm. O tracker do Debian marca bookworm e
+# bookworm-security como vulneraveis. glibc so tem correcao em forky/sid.
+# krb5 segue vulneravel inclusive em sid 1.22.3-1.
+# Pacotes do SO da imagem de runtime; o app nao expoe esses binarios remotamente.
+# Revisar a cada bump de base ou em 2026-01-27.
+CVE-2026-146838
+CVE-2026-144713
+CVE-2026-144715
