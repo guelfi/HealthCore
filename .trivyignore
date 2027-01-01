@@ -1,59 +1,9 @@
-# Excecoes Trivy — weekly CVE scan + gate de deploy.
-# CVEs sem correcao publicada no Debian 12 (status fix_deferred/affected/will_not_fix
-# no scan 49456286539 de 2026-12-15). Concentrados na familia curl/libcurl4 —
-# instalada explicitamente para o HEALTHCHECK — e em pacotes de SO do runtime
-# image (krb5, ldap, ncurses, perl, zlib, systemd). O app nao expoe esses
-# binarios/libs remotamente. Revisar a cada bump de base ou em 2026-01-14.
-# curl / libcurl4:
-CVE-2026-12064
-CVE-2026-112315
-CVE-2026-112316
-CVE-2026-112317
-CVE-2026-112318
-CVE-2026-112319
-CVE-2026-112320
-CVE-2026-112321
-CVE-2026-112322
-CVE-2026-112323
-CVE-2026-118380
-CVE-2026-119079
-CVE-2026-6276
-CVE-2026-71199
-CVE-2026-71200
-CVE-2026-8286
-CVE-2026-8458
-CVE-2026-8927
-# krb5 (deps do libcurl4):
-CVE-2026-107364
-# openldap:
-CVE-2023-2953
-# demais pacotes de SO:
-CVE-2023-45853
-CVE-2025-69720
-CVE-2026-16742
-CVE-2026-41992
-CVE-2026-54369
-CVE-2026-9538
-
-# Busybox: excecoes CVE-2026-38754 e CVE-2026-124747 removidas em 21/12/2026.
-# Alpine 3.24 aarch64 publica busybox 1.37.0-r35 e o 3.23 publica 1.37.0-r34.
-# APK_REFRESH forca o apk upgrade a sair do cache do GitHub Actions.
-CVE-2026-150246   # login/shadow-utils LPE via AccountsService — fix deb12u1 ainda nao instalavel via apt em arm64 (17/12/2026)
-
-# CVEs novos do scan semanal 50850784368 (21/12/2026), imagem api, Debian 12.
-# Sem versao corrigida publicada: dpkg fix_deferred e krb5 affected.
-# Pacotes do SO da imagem de runtime; o app nao invoca dpkg nem o KDC.
-# Revisar a cada bump de base ou em 2026-01-14.
-CVE-2026-91094    # dpkg 1.21.23, symlink traversal no quilt
-CVE-2026-137717   # krb5, DoS por esgotamento de pilha no KDC
-
-# CVEs novos do scan semanal 52350665804 (28/12/2026), imagem api, Debian 12.
-# glibc 2.36-9+deb12u15 e krb5 1.20.1-2+deb12u5, HIGH, sem versao corrigida
-# publicada no bookworm. O tracker do Debian marca bookworm e
-# bookworm-security como vulneraveis. glibc so tem correcao em forky/sid.
-# krb5 segue vulneravel inclusive em sid 1.22.3-1.
-# Pacotes do SO da imagem de runtime; o app nao expoe esses binarios remotamente.
-# Revisar a cada bump de base ou em 2026-01-27.
-CVE-2026-146838
-CVE-2026-144713
-CVE-2026-144715
+# Excecoes Trivy revisadas em 2027-01-01.
+# - weekly-cve-scan.yml alinhado a trivy_ignore_unfixed: true (paridade com deploy-oci-v2.yml).
+# - 30 CVEs Debian 12 sem correcao publicada (curl/libcurl4, krb5, openldap, dpkg, glibc e SO)
+#   e excecoes antigas de busybox removidos em 2027-01-01.
+# - Mantido apenas CVE-2026-150246 (login/shadow-utils em debian 12 arm64):
+#   validado em 2027-01-01 no DriverHub (run 53157709204, rebuild limpo sem cache) que
+#   apt-get upgrade -y permanece em 1:4.13+dfsg1-1+deb12u2 (Trivy reporta fixed=1:4.13.1+dfsg1-0+deb12u1).
+#   Revisar em 2027-02-01 ou a cada bump de base.
+CVE-2026-150246
